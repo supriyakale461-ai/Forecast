@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Forecasting Website</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #fff;
+      line-height: 1.6;
+      background: linear-gradient(to right,rgb(38, 177, 232), #2eeecb,rgb(71, 186, 232),rgb(64, 189, 238), #6981e9);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      transition: background-image 0.5s ease;
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: rgb(243, 242, 242);
+      font-size: 16px;
+      margin: 0 15px;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    nav button:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      display: none;
+      padding: 60px 20px;
+      min-height: 100vh;
+      text-align: center;
+      color:#000
+    }
+    
+
+    #home {
+      display: block;
+    }
+
+    input,select {
+      padding: 10px;
+      border-radius: 10px;
+      margin-top:15px;
+      background-color: #f0dfdf;
+      color: #000;
+    }
+
+    button.weather-btn {
+      padding: 10px 15px;
+      background: #74ebd5;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    button.weather-btn:hover {
+      background-color: #2a5298;
+      color: #fff;
+    }
+
+    .weather{
+     margin-top: 20px;
+    }
+    .weather img {
+    width: 100px;
+    }
+
+    .temp {
+    font-size: 30px;
+    font-weight: bold;
+    color: #333;
+    }
+
+    .details {
+    font-size: 16px;
+    color: #666;
+    }
+    iframe {
+      width: 80%;
+      height: 600px;
+      margin-top: 20px;
+      border: 2px solid #444;
+      border-radius: 10px;
+    }
+    body.clear {
+      background: url('images/clearsky.jpeg') no-repeat center center/cover;
+    }
+    body.sunny {
+      background: url('images/sunny.jpeg') no-repeat center center/cover;
+    }
+    body.clouds {
+      background: url('images/overcast.jpg') no-repeat center center/cover;
+    }
+    body.rain {
+      background: url('images/rainy.jpg') no-repeat center center/cover;
+    }
+    body.snow {
+      background: url('images/snow.jpeg') no-repeat center center/cover;
+    }
+    body.thunderstorm {
+      background: url('images/thunderstorm.jpg') no-repeat center center/cover;
+    }
+    body.mist {
+      background: url('images/mist.jpeg') no-repeat center center/cover;
+    }
+    body.haze {
+      background: url('images/haze.jpeg') no-repeat center center/cover;
+    }
+    body.default-bg {
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    }
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    top: 0;
+    left: 0;
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .navbar a {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .search-box input {
+    font-size: 14px;
+  }
+
+  .search-box button {
+    font-size: 14px;
+  }
+
+  .weather h2 {
+    font-size: 20px;
+  }
+
+  .temp {
+    font-size: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .navbar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .container {
+    width: 95%;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input, .search-box button {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+}
+
+    table {
+            border-collapse: collapse;
+            width: 60%;
+            margin: 0 auto;
+        }
+
+        th, td {
+            border: 2px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: bisque;
+            color: rgb(17, 10, 10);
+        }
+
+        tr:nth-child(even/odd) {
+            background-color:#f2f2f2;
+        }
+        tr:hover {
+      background-color: #b8ecbe;
+        }
+  </style>
+</head>
+<body>
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('about')">About</button>
+    <button onclick="showSection('contact')">Contact</button>
+    <button onclick="showSection('weather')">Weather</button>
+    <button onclick="showSection('documentation')">Documentation</button>
+      </nav>
+  <section id="home">
+    <h1>
+       <b>Home:</b>
+   </h1>
+  <p style="font-size:30px;">
+    This mini project demonstrates how weather information can be shown 
+    through a simple and interactive website. It is developed using 
+    HTML, CSS, and JavaScript.
+   <br>
+    Users can enter their city name in the search box to view the current 
+    weather conditions and forecast. The project is designed to be 
+    simple, clear, and user-friendly.
+   <br>
+    Use the navigation menu above to explore more about the project in 
+    the About, Services, and Contact sections.
+  </p>
+ 
+  </section>
+
+  <section id="about">
+     <h1>
+    <b>About:</b>
+  </h1>
+   <p style="font-size:30px;">
+      This weather forecasting website is created using<b>HTML, CSS, JavaScript.</b>
+      It uses the <b>Open Weather API</b> to fetch real time weather data.Welcome to our Weather Forecasting Website. We provide clear, reliable weather forecasts — hourly, daily, and extended outlooks — along with radar maps, severe-weather alerts, and localized insights for your city or neighborhood. 
+      Our goal is to make weather easy to understand and useful, whether you're planning a commute, a trip, or an outdoor event. We combine automated forecast models with local observations and user feedback to deliver timely updates. The site is designed to be fast and mobile-friendly so you can check the forecast quickly on the go.
+  </p>
+  </section>
+
+  <section id="contact">
+     <h2 style="text-align:center;font-size:25px;">Contact Detail :</h2>
+  <h3 style="text-align:center; font-size:30px;"><u><b>Guide: Mr.S.K.Joshi sir</b></u></h3>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Roll No</th>
+        </tr>
+        <tr>
+            <td>Kale Supriya Bhanudas</td>
+            <td>BCS SY</td>
+            <td>4071</td>
+        </tr>
+        <tr>
+            <td>Khorase Shivlila Suresh</td>
+            <td>BCS SY</td>
+            <td>4086</td>
+        </tr>
+        <tr>
+            <td>Lakal Shweta Dhananjay</td>
+            <td>BCS SY</td>
+            <td>4095</td>
+        </tr>
+     </table>
+  </section>
+
+  <section id="weather">
+    <h1>🌤 Weather Forecasting Website</h1>
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name">
+      <button class="weather-btn" onclick="getWeather()">Search</button>
+    </div>
+    <div class="weather" id="weatherResult"></div>
+  </section>
+   
+ <section id="documentation">
+  <h1> Documentation</h1>
+  
+
+  <select onchange="openPDF(this)">
+    <option value="">-- Select a Document --</option>
+    <option value="pdf/synopsis.pdf">Synopsis</option>
+    <option value="pdf/ppt.pdf">Presentation</option>
+    <option value="pdf/report.pdf">Project Report</option>
+  </select>
+  <div id="pdfViewer">
+      <iframe id="pdfFrame" src="" style="display: none;"></iframe>
+  </div>
+  </section>
+
+     <script>
+   function showSection(sectionId) {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => {
+      section.style.display = (section.id === sectionId) ? 'block' : 'none';
+    });
+  }
+
+  function openPDF(select) {
+    const url = select.value;
+    if (url) {
+      window.open(url, "_blank");
+      select.selectedIndex = 0;
+    }
+  }
+
+
+
+   const apiKey = "b9b6331e13d01ff89c426fab34fe396c";
+   async function getWeather() {
+  const city = document.getElementById("cityInput").value;
+  if (!city) {
+    alert("Please enter a city name!");
+    return;
+  }
+
+  const url =  `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=b9b6331e13d01ff89c426fab34fe396c&units=metric`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error("City not found");
+        }
+        const data = await response.json();
+        const weatherCondition = data.weather[0].main.toLowerCase();
+        document.body.className = '';
+  
+  switch (true) {
+  case weatherCondition.includes("clear"):
+    document.body.classList.add("clear");
+    break;
+  case weatherCondition.includes("sunny"):
+    document.body.classList.add("sunny");
+    break;
+  case weatherCondition.includes("cloud"):
+    document.body.classList.add("clouds");
+    break;
+  case weatherCondition.includes("rain"):
+    document.body.classList.add("rain");
+    break;
+  case weatherCondition.includes("snow"):
+    document.body.classList.add("snow");
+    break;
+  case weatherCondition.includes("thunderstorm"):
+    document.body.classList.add("thunderstorm");
+    break;
+  case weatherCondition.includes("mist"):
+    document.body.classList.add("mist");
+    break;
+  case weatherCondition.includes("haze"):
+    document.body.classList.add("haze");
+    break;
+  default:
+    document.body.classList.add("default-bg");
+}
+
+document.getElementById("weatherResult").innerHTML = `
+          <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png" alt="icon" />
+          <h2>${data.name}, ${data.sys.country}</h2>
+          <p>${Math.round(data.main.temp)} °C</p>
+          <p>${data.weather[0].description}</p>
+          <p>Humidity: ${data.main.humidity}% | Wind: ${data.wind.speed} m/s</p>
+           `;
+       } catch (error) {
+    document.getElementById("weatherResult").innerHTML = `<p style="color:red;"> ${error.message} </p>`;
+  }
+}
+
+    function viewPDF(select) {
+      const url = select.value;
+      const frame = document.getElementById('pdfFrame');
+
+      if (url) {
+        frame.src = url;
+        frame.style.display = 'block';
+      } else {
+        frame.src = "";
+        frame.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
